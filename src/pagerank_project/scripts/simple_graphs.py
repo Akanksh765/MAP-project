@@ -259,8 +259,18 @@ def add_comparisons(summary, metric, algorithm, direction):
                 )
             })
 
+pr_comparison = (
+    pr_summary.reset_index()
+    .melt(
+        id_vars="graph",
+        var_name="config",
+        value_name="time_per_iter_ms"
+    )
+    .dropna(subset=["time_per_iter_ms"])
+)
+
 add_comparisons(
-    pr_summary.reset_index(),
+    pr_comparison,
     "time_per_iter_ms",
     "PageRank",
     "lower"
